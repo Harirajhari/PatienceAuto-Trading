@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PatienceAuto Trading — The #1 Options Alert Service</title>
+  <link rel q="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #000; color: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    button { cursor: pointer; }
+    img { max-width: 100%; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+
+    /* ── Two-col grid collapse ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .two-col-start { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    @media (max-width: 860px) {
+      .two-col, .two-col-start { grid-template-columns: 1fr !important; gap: 40px !important; }
+    }
+
+    /* ── Mobile global ── */
+    @media (max-width: 600px) {
+      /* Section padding */
+      .sec { padding: 56px 20px !important; }
+      /* Testimonials masonry → single col */
+      .masonry { columns: 1 !important; }
+      /* Stat bars */
+      .stat-bar { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+      /* Pricing → stack */
+      .pricing-grid { grid-template-columns: 1fr !important; }
+      .pricing-grid > div { transform: scale(1) !important; }
+      /* Hero padding */
+      .hero-inner { padding: 100px 20px 60px !important; }
+      /* Alert feed layout */
+      .alert-feed-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+      /* Benefits grid */
+      .benefits-grid { grid-template-columns: 1fr !important; }
+      /* Dashboard: stack sidebar on top */
+      .dash-wrap { flex-direction: column !important; }
+      .dash-sidebar { width: 100% !important; height: auto !important; position: relative !important; top: 0 !important; flex-direction: row !important; overflow-x: auto !important; display: flex !important; border-right: none !important; border-bottom: 1px solid #1E1E1E !important; padding: 0 !important; }
+      .dash-sidebar button { flex-shrink: 0 !important; padding: 14px 16px !important; }
+      .dash-sidebar aside { padding: 0 !important; }
+      .dash-main { padding: 20px !important; }
+      /* Table scroll */
+      .table-wrap { overflow-x: auto !important; }
+      /* Nav text smaller */
+      .nav-logo-text { font-size: 14px !important; }
+      /* Services grid */
+      .services-card-grid { grid-template-columns: 1fr !important; }
+      /* Footer grid */
+      .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 32px !important; }
+    }
+
+    @media (max-width: 860px) {
+      .masonry { columns: 2 !important; }
+      .stat-bar { grid-template-columns: repeat(2, 1fr) !important; }
+      .pricing-grid { grid-template-columns: 1fr !important; }
+      .pricing-grid > div { transform: scale(1) !important; }
+      .hero-stats { flex-wrap: wrap !important; gap: 10px !important; }
+    }
+
+    /* ── Touch-friendly hit targets ── */
+    @media (hover: none) {
+      button { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="components/Shared.jsx"></script>
+  <script type="text/babel" src="components/Nav.jsx"></script>
+  <script type="text/babel" src="components/Footer.jsx"></script>
+  <script type="text/babel" src="pages/Home.jsx"></script>
+  <script type="text/babel" src="pages/About.jsx"></script>
+  <script type="text/babel" src="pages/Education.jsx"></script>
+  <script type="text/babel" src="pages/Testimonials.jsx"></script>
+  <script type="text/babel" src="pages/Strategy.jsx"></script>
+  <script type="text/babel" src="pages/Services.jsx"></script>
+  <script type="text/babel" src="pages/GivingLogin.jsx"></script>
+  <script type="text/babel" src="pages/Dashboard.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "accentColor": "#C9A84C",
+      "heroHeadingSize": 72,
+      "cardRadius": 8,
+      "fontStyle": "editorial",
+      "showAnimations": true
+    }/*EDITMODE-END*/;
+
+    const App = () => {
+      const { TweaksPanel, useTweaks } = window;
+      const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+      const [page, setPage] = React.useState('home');
+
+      const navigate = React.useCallback((p) => {
+        setPage(p);
+        setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 10);
+      }, []);
+
+      const isDash = page === 'dashboard' || page === 'login';
+
+      const renderPage = () => {
+        switch (page) {
+          case 'home':         return <HomePage navigate={navigate} />;
+          case 'about':        return <AboutPage navigate={navigate} />;
+          case 'education':    return <EducationPage navigate={navigate} />;
+          case 'testimonials': return <TestimonialsPage navigate={navigate} />;
+          case 'strategy':     return <StrategyPage navigate={navigate} />;
+          case 'services':     return <ServicesLandingPage navigate={navigate} />;
+          case 'options':      return <OptionsPage navigate={navigate} />;
+          case 'futures':      return <FuturesPage navigate={navigate} />;
+          case 'stocks':       return <StocksPage navigate={navigate} />;
+          case 'giving':       return <GivingPage navigate={navigate} />;
+          case 'login':        return <LoginPage navigate={navigate} />;
+          case 'dashboard':    return <DashboardPage navigate={navigate} />;
+          default:             return <HomePage navigate={navigate} />;
+        }
+      };
+
+      return (
+        <div style={{
+          '--gold': tweaks.accentColor,
+          '--radius': `${tweaks.cardRadius}px`,
+        }}>
+          {!isDash && <Nav currentPage={page} navigate={navigate} />}
+          {isDash && page === 'dashboard' && <Nav currentPage={page} navigate={navigate} />}
+
+          <main style={{ paddingTop: (isDash && page === 'login') ? 0 : 0 }}>
+            {renderPage()}
+          </main>
+
+          {!isDash && <Footer navigate={navigate} />}
+
+          <TweaksPanel>
+            <TweakSection title="Brand">
+              <TweakColor label="Accent / Gold" id="accentColor" tweaks={tweaks} setTweak={setTweak} />
+            </TweakSection>
+            <TweakSection title="Typography">
+              <TweakRadio label="Heading Style" id="fontStyle" options={['editorial','modern']} tweaks={tweaks} setTweak={setTweak} />
+            </TweakSection>
+            <TweakSection title="Layout">
+              <TweakSlider label="Card Radius" id="cardRadius" min={0} max={20} step={1} tweaks={tweaks} setTweak={setTweak} />
+            </TweakSection>
+            <TweakSection title="Motion">
+              <TweakToggle label="Show Animations" id="showAnimations" tweaks={tweaks} setTweak={setTweak} />
+            </TweakSection>
+          </TweaksPanel>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
