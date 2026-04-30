@@ -98,7 +98,7 @@ const Nav = ({ currentPage, navigate }) => {
               </button>
             )
           ))}
-          <button onClick={() => go('dashboard')} style={{
+          <button style={{
             background: '#C9A84C', border: 'none', cursor: 'pointer',
             fontFamily: 'DM Sans, sans-serif', fontSize: 13.5, fontWeight: 700,
             color: '#000', padding: '10px 20px', borderRadius: 4, marginLeft: 8,
@@ -106,7 +106,7 @@ const Nav = ({ currentPage, navigate }) => {
           }}
           onMouseEnter={e => { e.target.style.background = '#E2BC6A'; e.target.style.transform = 'scale(1.02)'; }}
           onMouseLeave={e => { e.target.style.background = '#C9A84C'; e.target.style.transform = 'scale(1)'; }}>
-            Member Home
+            Signup
           </button>
         </div>
 
@@ -136,11 +136,11 @@ const Nav = ({ currentPage, navigate }) => {
             }}>{link.label}</button>
           ))}
           <div style={{ padding: '16px 32px' }}>
-            <button onClick={() => go('dashboard')} style={{
+            <button style={{
               background: '#C9A84C', border: 'none', cursor: 'pointer',
               fontFamily: 'DM Sans, sans-serif', fontSize: 15, fontWeight: 700,
               color: '#000', padding: '14px 24px', borderRadius: 4, width: '100%',
-            }}>Member Home</button>
+            }}>Signup</button>
           </div>
         </div>
       )}
