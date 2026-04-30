@@ -1,4 +1,3 @@
-
 // Navigation Component
 const Nav = ({ currentPage, navigate }) => {
   const [menuOpen, setMenuOpen] = React.useState(false);
@@ -22,7 +21,6 @@ const Nav = ({ currentPage, navigate }) => {
       { label: 'Futures', page: 'futures' },
       { label: 'Stocks', page: 'stocks' },
     ]},
-    { label: 'Giving', page: 'giving' },
   ];
 
   const go = (page) => { navigate(page); setMenuOpen(false); setServicesOpen(false); window.scrollTo(0,0); };
@@ -100,11 +98,6 @@ const Nav = ({ currentPage, navigate }) => {
               </button>
             )
           ))}
-          <button onClick={() => go('login')} style={{
-            background: 'none', border: 'none', cursor: 'pointer',
-            fontFamily: 'DM Sans, sans-serif', fontSize: 13.5, fontWeight: 500,
-            color: '#ccc', padding: '8px 12px', marginLeft: 4,
-          }}>Member Login</button>
           <button onClick={() => go('dashboard')} style={{
             background: '#C9A84C', border: 'none', cursor: 'pointer',
             fontFamily: 'DM Sans, sans-serif', fontSize: 13.5, fontWeight: 700,
@@ -134,7 +127,7 @@ const Nav = ({ currentPage, navigate }) => {
           background: '#050505', borderTop: '1px solid #1E1E1E',
           padding: '16px 0', maxHeight: '80vh', overflowY: 'auto',
         }}>
-          {[...navLinks, { label: 'Member Login', page: 'login' }].map(link => (
+          {navLinks.map(link => (
             <button key={link.label} onClick={() => go(link.dropdown ? 'services' : link.page)} style={{
               display: 'block', width: '100%', textAlign: 'left',
               background: 'none', border: 'none', cursor: 'pointer',
