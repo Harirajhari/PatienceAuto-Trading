@@ -1,4 +1,3 @@
-
 const Footer = ({ navigate }) => {
   const go = (page) => { navigate(page); window.scrollTo(0,0); };
   return (
@@ -36,7 +35,7 @@ const Footer = ({ navigate }) => {
           {/* Col 4 */}
           <div>
             <h4 style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 600, fontSize: 11, color: '#666', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 20 }}>Quick Links</h4>
-            {[['Giving', 'giving'], ['Member Home', 'dashboard'], ['Member Login', 'login']].map(([l, p]) => (
+            {[['Member Home', 'dashboard']].map(([l, p]) => (
               <button key={l} onClick={() => go(p)} style={{ display: 'block', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'DM Sans, sans-serif', fontSize: 14, color: '#A0A0A0', padding: '5px 0', transition: 'color 0.2s' }}
                 onMouseEnter={e => e.target.style.color = '#fff'} onMouseLeave={e => e.target.style.color = '#A0A0A0'}>{l}</button>
             ))}
